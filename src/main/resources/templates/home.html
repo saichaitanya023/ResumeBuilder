@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <title>Easy Resume Builder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .hero-section {
+            padding: 80px 20px;
+            background-color: white;
+            margin-top: 80px;
+        }
+
+        .hero-heading {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .hero-text {
+            font-size: 1.2rem;
+            color: #555;
+            margin: 20px 0;
+        }
+
+        .hero-buttons .btn-outline-primary {
+            background-color: white;
+            color: #0d6efd;
+            border: 2px solid #0d6efd;
+            font-weight: 500;
+            margin-right: 10px;
+        }
+
+        .hero-buttons .btn-outline-primary:hover {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+        }
+
+        .feature-title {
+            font-weight: bold;
+        }
+
+        .faq-section {
+            padding: 60px 20px;
+        }
+
+        .faq-header {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        /* Smooth scroll for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Hover & animation effects */
+.p-3:hover {
+    transform: translateY(-5px);
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Accordion open animation */
+.accordion-button::after {
+    transition: transform 0.3s ease;
+}
+
+.accordion-button.collapsed::after {
+    transform: rotate(0deg);
+}
+
+.accordion-button:not(.collapsed)::after {
+    transform: rotate(180deg);
+}
+
+/* Fade in on scroll effect (optional) */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    visibility: hidden;
+}
+
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+}
+.accordion-item {
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.accordion-item:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.accordion-button {
+    background-color: #ffffff;
+    border: none;
+    padding: 1rem 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #333;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+    box-shadow: none;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+}
+
+.accordion-button.collapsed {
+    color: #495057;
+    background-color: #f8f9fa;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #e9f3ff;
+    color: #0d6efd;
+}
+
+.accordion-body {
+    background-color: #fdfdfd;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #eaeaea;
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+        
+    </style>
+</head>
+<body>
+
+<!-- ✅ Navbar -->
+<div th:replace="fragments/header :: navbar"></div>
+
+<!-- ✅ Hero Section -->
+<div class="container hero-section fade-in-section">
+    <div class="row align-items-center">
+        <div class="col-md-6 text-md-start text-center">
+            <h1 class="hero-heading">Write your story with the ultimate resume builder</h1>
+            <p class="hero-text">
+                Build a professional resume in minutes. Choose from multiple templates and impress your recruiters with a modern, personalized resume.
+            </p>
+            <div class="hero-buttons mt-4">
+                <a href="/resume/create?style=classic" class="btn btn-outline-primary btn-lg">Create Resume</a>
+            </div>
+        </div>
+        <div class="col-md-6 hero-image mt-4 mt-md-0 text-center">
+            <img th:src="@{/images/homepage2.jpg}" width="550" alt="Thymeleaf image">
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Features Section -->
+<!-- ✅ Features Section -->
+<div class="container text-center py-5 fade-in-section">
+    <h2 class="mb-5">Get hired fast with a powerful resume</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="p-3 bg-white rounded shadow-sm h-100">
+                <div class="feature-icon mb-3 text-warning"><i class="bi bi-file-earmark-plus-fill"></i></div>
+                <h5 class="feature-title">Instant Resume Building</h5>
+                <p>Skip the hassle—our step-by-step builder gets your resume ready in just a few minutes.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 bg-white rounded shadow-sm h-100">
+                <div class="feature-icon mb-3 text-danger"><i class="bi bi-shield-check"></i></div>
+                <h5 class="feature-title">Smart Section Control</h5>
+                <p>Shuffle sections to highlight what matters most—your resume, your way.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 bg-white rounded shadow-sm h-100">
+                <div class="feature-icon mb-3 text-primary"><i class="bi bi-pencil-square"></i></div>
+                <h5 class="feature-title">Template Variety</h5>
+                <p>Pick from multiple clean designs—classic, modern, or compact—tailored to your field.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 bg-white rounded shadow-sm h-100">
+                <div class="feature-icon mb-3 text-info"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h5 class="feature-title">One-Click PDF Download</h5>
+                <p>Download professional-grade PDFs in one click, ready to send or print instantly.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 bg-white rounded shadow-sm h-100">
+                <div class="feature-icon mb-3 text-success"><i class="bi bi-trophy-fill"></i></div>
+                <h5 class="feature-title">Built for Recruiters</h5>
+                <p>Clean formatting and ATS-optimized layout designed to get your resume seen.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 bg-white rounded shadow-sm h-100">
+                <div class="feature-icon mb-3 text-warning"><i class="bi bi-people-fill"></i></div>
+                <h5 class="feature-title">User-Focused Design</h5>
+                <p>No fluff. Just a smooth, responsive interface that makes building resumes feel effortless.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ FAQ Section -->
+<div class="container faq-section fade-in-section">
+    <h2 class="text-center faq-header mb-4">Frequently Asked Questions</h2>
+    <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="q1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a1">
+                    What is the definition of a resume?
+                </button>
+            </h2>
+            <div id="a1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    A resume is a formal document that outlines your professional qualifications, including your work experience, education, and skills.
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="q2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">
+                    What is the difference between a CV and a resume?
+                </button>
+            </h2>
+            <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    A CV is more detailed and used for academic roles. A resume is concise and tailored to specific jobs.
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="q3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3">
+                    How do I choose the right resume template?
+                </button>
+            </h2>
+            <div id="a3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Pick a template based on your industry and personality. Use clean, modern designs for most jobs.
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="q4">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a4">
+                    How far back should a resume go?
+                </button>
+            </h2>
+            <div id="a4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Typically, go back 10-15 years unless the older experience is highly relevant.
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="q5">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a5">
+                    What does an ATS-friendly resume mean?
+                </button>
+            </h2>
+            <div id="a5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    ATS-friendly resumes use simple formatting and keywords to ensure they pass through automated systems.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    // Optional: Fade in sections when scrolling into view
+    document.addEventListener("DOMContentLoaded", () => {
+        const faders = document.querySelectorAll(".fade-in-section");
+
+        const appearOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => appearOnScroll.observe(fader));
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<!-- Footer -->
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

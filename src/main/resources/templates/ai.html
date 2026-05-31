@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+<head>
+    <title>Resume Builder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        /* Resume input area */
+        textarea {
+            font-size: 16px;
+            padding: 10px;
+        }
+
+        /* AI Popup styling */
+       #aiPopup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; /* enlarged from 450px */
+    height: 560px; /* enlarged from 400px */
+    padding: 25px;
+    background: #ffffff;
+    border: 2px solid #0072ff;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0, 123, 255, 0.3);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+        #aiPopup h3 {
+            margin: 0;
+            color: #0072ff;
+        }
+
+        #aiPrompt {
+            width: 99%;
+            height: 150px;
+            resize: none;
+            margin-top: 10px;
+            font-size: 15px;
+            padding: 10px;
+        }
+
+        #aiResponseBox {
+            width: 99%;
+            height: 220px;
+            background: #f4f8ff;
+            border: 1px solid #cce0ff;
+            border-radius: 6px;
+            padding: 10px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        #aiPopup button {
+            background-color: #0072ff;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #aiPopup button:hover {
+            background-color: #005ecf;
+        }
+
+        /* Floating AI Help Button */
+        #aiHelpButton {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.6);
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        #aiHelpButton:hover {
+            box-shadow: 0 0 25px rgba(0, 123, 255, 0.9), 0 0 10px #00f;
+            transform: scale(1.1);
+        }
+
+        #aiHelpButton::after {
+            content: "AI Assistant";
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: #333;
+            color: #fff;
+            padding: 6px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        #aiHelpButton:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.5);
+            }
+            70% {
+                box-shadow: 0 0 0 12px rgba(0, 123, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Navbar <div th:replace="fragments/header :: navbar"></div>-->
+
+    <!-- <h2>Resume Input</h2>
+    <textarea id="resumeInput" rows="6" cols="80" placeholder="Enter your resume content here..."></textarea><br><br> -->
+
+    <!-- Floating AI Button 
+    <button id="aiHelpButton" onclick="openAIPopup()">💡</button>-->
+    
+
+    <!-- AI Popup Box -->
+    <div id="aiPopup">
+        <div>
+            <h3>AI Assistant</h3>
+            <textarea id="aiPrompt" placeholder="Ask something or get help..."></textarea>
+            <button onclick="askAI()">Ask Us</button>
+        </div>
+        <div id="aiResponseBox">Response will appear here...</div>
+        <button onclick="closeAIPopup()">Close</button>
+    </div>
+
+    <script>
+        function openAIPopup() {
+            document.getElementById("aiPopup").style.display = "flex";
+            document.getElementById("aiPrompt").value = document.getElementById("resumeInput").value;
+        }
+
+        function closeAIPopup() {
+            document.getElementById("aiPopup").style.display = "none";
+        }
+
+        async function askAI() {
+            const prompt = document.getElementById("aiPrompt").value;
+            document.getElementById("aiResponseBox").innerText = "Thinking...";
+            try {
+                const res = await fetch("/api/ai/generate", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ prompt: prompt })
+                });
+                const data = await res.json();
+                document.getElementById("aiResponseBox").innerText = data.response;
+            } catch (err) {
+                document.getElementById("aiResponseBox").innerText = "Error fetching response.";
+            }
+        }
+    </script>
+</body>
+</html>

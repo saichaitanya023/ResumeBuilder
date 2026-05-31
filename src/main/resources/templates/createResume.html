@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+<head>
+    <title>Create Resume - Select Style</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        h2 {
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2.5rem;
+            padding-bottom: 3rem;
+        }
+
+        .resume-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .resume-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+        }
+
+        .resume-card img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+        }
+
+        .resume-card .card-body {
+            padding: 22px;
+        }
+
+        .resume-card-title {
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        @media (max-width: 576px) {
+            .resume-card img {
+                height: 280px;
+            }
+        }
+
+        #aiBackdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 998;
+}
+        
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div th:replace="fragments/header :: navbar"></div>
+
+<!-- Main Content -->
+<div class="container text-center mt-5">
+    <h2>Choose Your Resume Template</h2>
+
+    <div class="templates-grid">
+        <!-- Classic Resume -->
+        <a th:href="@{'/resume/create-form?style=classic'}" class="resume-card text-decoration-none text-dark">
+            <img th:src="@{/images/classic.avif}" alt="Classic Resume">
+            <div class="card-body">
+                <p class="resume-card-title">Classic</p>
+            </div>
+        </a>
+
+        <!-- Santiago Resume -->
+        <a th:href="@{'/resume/create-form?style=santiago'}" class="resume-card text-decoration-none text-dark">
+            <img th:src="@{/images/santiago-resume-template.avif}" alt="Santiago Resume">
+            <div class="card-body">
+                <p class="resume-card-title">Santiago</p>
+            </div>
+        </a>
+        <!-- Colored -->
+        <a th:href="@{'/resume/create-form?style=colored'}" class="resume-card text-decoration-none text-dark">
+            <img th:src="@{/images/colored.webp}" alt="Colored Resume">
+            <div class="card-body">
+                <p class="resume-card-title">Styled</p>
+            </div>
+        </a>
+        
+        <!-- Two Column Resume -->
+        <a th:href="@{'/resume/create-form?style=two-column'}" class="resume-card text-decoration-none text-dark">
+            <img th:src="@{/images/berlin-resume-templates.avif}" alt="Two Column Resume">
+            <div class="card-body">
+                <p class="resume-card-title">Two Column</p>
+            </div>
+        </a>
+<a th:href="@{'/resume/create-form?style=two-column-colored'}" class="resume-card text-decoration-none text-dark">
+            <img th:src="@{/images/Awesome.webp}" alt="Two Column Resume">
+            <div class="card-body">
+                <p class="resume-card-title">Two Column Colored</p>
+            </div>
+        </a>
+    </div>
+</div>
+<!-- ... your existing create-resume.html content -->
+
+<!-- Floating AI Help Button -->
+<button id="aiHelpButton" onclick="openAIPopup()">💡</button>
+<div id="aiBackdrop" onclick="closeAIPopup()"></div>
+
+<!-- AI Popup Box -->
+<div id="aiPopup">
+    <div>
+        <h3>AI Assistant</h3>
+        <textarea id="aiPrompt" placeholder="Ask something or get help..."></textarea>
+        <button onclick="askAI()">Ask Us</button>
+    </div>
+    <div id="aiResponseBox">Response will appear here...</div>
+    <button onclick="closeAIPopup()">Close</button>
+</div>
+
+<!-- Add AI Styles & Script -->
+<style>
+   #aiPopup {
+    display: none; /* ✅ Start hidden */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 560px;
+    padding: 25px;
+    background: #ffffff;
+    border: 2px solid #0072ff;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0, 123, 255, 0.3);
+    z-index: 999;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+
+        #aiPopup h3 {
+            margin: 0;
+            color: #0072ff;
+        }
+
+        #aiPrompt {
+            width: 99%;
+            height: 150px;
+            resize: none;
+            margin-top: 10px;
+            font-size: 15px;
+            padding: 10px;
+        }
+
+        #aiResponseBox {
+            width: 99%;
+            height: 220px;
+            background: #f4f8ff;
+            border: 1px solid #cce0ff;
+            border-radius: 6px;
+            padding: 10px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        #aiPopup button {
+            background-color: #0072ff;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #aiPopup button:hover {
+            background-color: #005ecf;
+        }
+
+        /* Floating AI Help Button */
+        #aiHelpButton {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.6);
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        #aiHelpButton:hover {
+            box-shadow: 0 0 25px rgba(0, 123, 255, 0.9), 0 0 10px #00f;
+            transform: scale(1.1);
+        }
+
+        #aiHelpButton::after {
+            content: "AI Assistant";
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: #333;
+            color: #fff;
+            padding: 6px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        #aiHelpButton:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.5);
+            }
+            70% {
+                box-shadow: 0 0 0 12px rgba(0, 123, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+            }
+        }
+</style>
+
+<script>
+   
+    function openAIPopup() {
+        document.getElementById("aiPopup").style.display = "flex";
+        document.getElementById("aiBackdrop").style.display = "block";
+    }
+
+    function closeAIPopup() {
+        document.getElementById("aiPopup").style.display = "none";
+        document.getElementById("aiBackdrop").style.display = "none";
+    }
+
+    async function askAI() {
+        const prompt = document.getElementById("aiPrompt").value;
+        document.getElementById("aiResponseBox").innerText = "Thinking...";
+        try {
+            const res = await fetch("/api/ai/generate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ prompt: prompt })
+            });
+            const data = await res.json();
+            document.getElementById("aiResponseBox").innerText = data.response;
+        } catch (err) {
+            document.getElementById("aiResponseBox").innerText = "Error fetching response.";
+        }
+    }
+</script>
+<script>
+    window.onload = function () {
+        // Prevent click inside popup from bubbling to the backdrop
+        document.getElementById("aiPopup").addEventListener("click", function (event) {
+            event.stopPropagation();
+        });
+    };
+</script>
+
+<!-- Footer -->
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+
